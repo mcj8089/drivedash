@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Drive Dash — Slide Puzzle Racing</title>
+  <meta name="description" content="Drive Dash: a 3D slide-puzzle driving game. Plan your route, slide your car, and park it in the fewest moves." />
+
+  <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="./src/sdk/sdk-styles.css" />
+
+  <!-- 域名锁（双保险·最先执行）：仅允许指定域名运行，其他域名 3 秒后跳转。
+       维护时请与 config/domains.config.js 的 allowed 列表保持一致。 -->
+  <script>
+    (function () {
+      try {
+        var host = (location.hostname || '').toLowerCase();
+        var allowed = ['localhost', '127.0.0.1', 'pipygames.com', 'www.pipygames.com'];
+        var ok = allowed.some(function (d) { return host === d || host.endsWith('.' + d); });
+        if (!ok) {
+          window.__DD_LOCKED = true;
+          document.addEventListener('DOMContentLoaded', function () {
+            if (document.getElementById('dd-lock')) return;
+            var el = document.createElement('div');
+            el.id = 'dd-lock';
+            el.style.cssText = 'position:fixed;inset:0;z-index:99999;background:#0b0e14;color:#e6edf3;' +
+              'display:flex;align-items:center;justify-content:center;flex-direction:column;' +
+              'font-family:system-ui,sans-serif;font-size:18px;text-align:center;padding:24px;';
+            el.innerHTML = '<div style="font-size:42px;margin-bottom:12px;">🔒</div>' +
+              '<div>This game is locked on this domain. Redirecting to the official site…</div>';
+            (document.body || document.documentElement).appendChild(el);
+          });
+          setTimeout(function () { window.location.href = 'https://pipygames.com'; }, 3000);
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <script type="importmap">
+    { "imports": { "three": "./lib/three.module.js" } }
+  </script>
+</head>
+<body>
+  <canvas id="game"></canvas>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

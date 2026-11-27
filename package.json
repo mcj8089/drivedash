@@ -1,0 +1,12 @@
+{
+  "name": "drivedash",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Drive Dash — 滑行解谜游戏（Three.js r160）",
+  "scripts": {
+    "levels": "node tools/gen_levels.js",
+    "verify": "node tools/verify_levels.mjs",
+    "test": "node tools/test_logic.mjs"
+  }
+}
